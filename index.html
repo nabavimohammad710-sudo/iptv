@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پلتفرم جامع دبستان هوشمند</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    * { box-sizing: border-box; font-family: Vazirmatn, system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #f8fafc; color: #0f172a; }
+    .text-navy-950 { color: #070f26; }
+    .text-navy-900 { color: #0f172a; }
+    .bg-navy-950 { background-color: #070f26; }
+    .bg-navy-900 { background-color: #0f172a; }
+    .border-navy-950 { border-color: #070f26; }
+    .border-navy-900 { border-color: #0f172a; }
+    .from-navy-950 { --tw-gradient-from: #070f26 var(--tw-gradient-from-position); --tw-gradient-to: rgb(7 15 38 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+    .via-navy-900 { --tw-gradient-to: rgb(15 23 42 / 0); --tw-gradient-stops: var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to); }
+    .to-navy-950 { --tw-gradient-to: #070f26 var(--tw-gradient-to-position); }
+    .blueprint { background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px); background-size: 18px 18px; }
+    .glass { background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+    .range { -webkit-appearance: none; height: 8px; border-radius: 999px; background: #e2e8f0; }
+    .range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #0d9488; border: 3px solid white; box-shadow: 0 2px 8px #0d948873; }
+    .svg-zone { cursor: pointer; transition: .25s ease; }
+    .svg-zone:hover { opacity: .85; }
+    @media print {
+      header, .no-print, #toast { display:none !important; }
+      section { break-inside: avoid; }
+      body { background:white; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="sticky top-0 z-40 glass border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between gap-3">
+        <a href="#overview" class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-navy-950 via-teal-600 to-emerald-500 text-white flex items-center justify-center shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5ZM2 13l10 5 10-5M2 18l10 5 10-5"/></svg>
+          </div>
+          <div class="truncate">
+            <div class="text-sm sm:text-base font-black text-navy-950">پلتفرم جامع دبستان هوشمند</div>
+            <div class="hidden sm:block text-[11px] text-slate-500">طراحی معماری • شبیه‌سازی IoT • برآورد بودجه</div>
+          </div>
+        </a>
+        <nav class="hidden lg:flex gap-1 text-xs xl:text-sm font-bold text-slate-600">
+          <a class="px-3 py-2 rounded-xl hover:bg-slate-100" href="#overview">۱. نمای کلی</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-teal-50" href="#zones">۲. فضاهای فیزیکی</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-cyan-50" href="#simulator">۳. شبیه‌ساز IoT</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-emerald-50" href="#edtech">۴. فناوری</a>
+          <a class="px-3 py-2 rounded-xl hover:bg-amber-50" href="#estimator">۵. بودجه و خروجی</a>
+        </nav>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>ذخیره خودکار فعال</span>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold shadow-sm">چاپ گزارش</button>
+        </div>
+      </div>
+      <nav class="lg:hidden flex gap-2 pb-2.5 overflow-x-auto text-xs font-bold no-print">
+        <a class="px-3 py-1.5 rounded-full bg-slate-100 whitespace-nowrap" href="#overview">۱. نقشه راه</a>
+        <a class="px-3 py-1.5 rounded-full bg-slate-100 whitespace-nowrap" href="#zones">۲. فضاها</a>
+        <a class="px-3 py-1.5 rounded-full bg-slate-100 whitespace-nowrap" href="#simulator">۳. IoT</a>
+        <a class="px-3 py-1.5 rounded-full bg-slate-100 whitespace-nowrap" href="#edtech">۴. فناوری</a>
+        <a class="px-3 py-1.5 rounded-full bg-slate-100 whitespace-nowrap" href="#estimator">۵. بودجه</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 z-50 hidden">
+    <div class="sm:max-w-md bg-navy-950 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center justify-between gap-3 text-sm">
+      <span id="toastText">تغییرات ذخیره شد.</span><button onclick="hideToast()" class="text-slate-400">بستن</button>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+    <section id="overview" class="space-y-8">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-bl from-navy-950 via-navy-900 to-teal-900 text-white p-6 sm:p-10 shadow-xl">
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl"></div>
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-cyan-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              استاندارد مدارس هوشمند نسل جدید
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black leading-tight">معماری، شبیه‌سازی و مهندسی راه‌اندازی <span class="text-cyan-300">دبستان هوشمند</span></h1>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">داشبورد یکپارچه برای مدیران آموزشی، معماران و سرمایه‌گذاران جهت طراحی فضاهای منعطف یادگیری، شبیه‌سازی کلاس‌های مجهز به اینترنت اشیاء و برآورد دقیق متراژ و بودجه.</p>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><div class="text-xs text-cyan-200">دسترسی دیجیتال</div><div class="text-2xl sm:text-3xl font-black mt-1">۱ : ۱</div><div class="text-[11px] text-slate-300 mt-1">دستگاه به ازای هر دانش‌آموز</div></div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><div class="text-xs text-emerald-200">صرفه‌جویی انرژی</div><div class="text-2xl sm:text-3xl font-black text-emerald-300 mt-1">٪۳۸+</div><div class="text-[11px] text-slate-300 mt-1">روشنایی، تهویه و آبیاری</div></div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><div class="text-xs text-amber-200">مشارکت فعال</div><div class="text-2xl sm:text-3xl font-black text-amber-300 mt-1">٪۸۷</div><div class="text-[11px] text-slate-300 mt-1">یادگیری پروژه‌محور</div></div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4"><div class="text-xs text-teal-200">پایش کیفیت محیط</div><div class="text-2xl sm:text-3xl font-black mt-1">۲۴ / ۷</div><div class="text-[11px] text-slate-300 mt-1">CO₂، دما، نور و آکوستیک</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div><span class="text-xs font-extrabold text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">نقشه راه اجرایی ۴ مرحله‌ای</span><h2 class="text-xl sm:text-2xl font-black mt-2">چک‌لیست عملیاتی راه‌اندازی دبستان هوشمند</h2></div>
+          <div class="flex flex-col gap-2 min-w-[230px]"><div class="flex justify-between text-xs font-extrabold"><span class="text-slate-600">پیشرفت کل پروژه:</span><span id="roadmapProgressText" class="text-teal-700">۰٪ (۰ از ۱۲)</span></div><div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden"><div id="roadmapProgressBar" class="h-full bg-gradient-to-l from-emerald-500 to-teal-600 rounded-full transition-all" style="width:0%"></div></div><button id="resetChecklist" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 no-print">بازنشانی چک‌لیست</button></div>
+        </div>
+        <div id="roadmapGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <section id="zones" class="space-y-6">
+      <div><span class="text-xs font-extrabold text-cyan-800 bg-cyan-50 px-3 py-1 rounded-full border border-cyan-200">بخش دوم • معماری و فضاهای فیزیکی هوشمند</span><h2 class="text-2xl sm:text-3xl font-black mt-2">کاوشگر تعاملی فضاهای فیزیکی و پلان معماری</h2></div>
+      <div id="zoneTabs" class="flex flex-wrap gap-2 no-print"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold">پلان شماتیک تعاملی مدرسه</h3>
+          <div class="blueprint rounded-2xl border-2 border-slate-200 p-3 bg-slate-50 overflow-hidden">
+            <svg viewBox="0 0 640 430" class="w-full h-auto">
+              <rect x="10" y="10" width="620" height="410" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <g class="svg-zone" data-zone="0"><rect x="26" y="26" width="340" height="145" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/><line x1="196" y1="34" x2="196" y2="163" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="5 4"/><text x="280" y="75" text-anchor="middle" fill="#1e1b4b" font-size="14" font-weight="800">۱. کلاس‌های ماژولار</text><text x="112" y="75" text-anchor="middle" fill="#1e1b4b" font-size="13" font-weight="800">کلاس منعطف B</text><rect x="260" y="132" width="90" height="24" rx="8" fill="#4f46e5"/><text x="305" y="148" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">۸۵ مترمربع</text></g>
+              <g class="svg-zone" data-zone="1"><rect x="380" y="26" width="234" height="145" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><text x="497" y="72" text-anchor="middle" fill="#78350f" font-size="14" font-weight="800">۲. کارگاه خلاقیت</text><text x="497" y="112" text-anchor="middle" fill="#92400e" font-size="10">پرینتر 3D • لیزر • رباتیک</text><rect x="452" y="132" width="90" height="24" rx="8" fill="#d97706"/><text x="497" y="148" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">۷۵ مترمربع</text></g>
+              <g class="svg-zone" data-zone="2"><rect x="26" y="185" width="588" height="82" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/><text x="320" y="218" text-anchor="middle" fill="#134e4a" font-size="14" font-weight="800">۳. راهروهای تعاملی و محیط پویا</text><text x="320" y="242" text-anchor="middle" fill="#0f766e" font-size="11">نمایشگاه دانش‌آموزی • ۹۰ مترمربع</text></g>
+              <g class="svg-zone" data-zone="3"><rect x="26" y="281" width="286" height="123" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/><path d="M55 368 Q169 348 283 368M68 382 Q169 364 270 382" fill="none" stroke="#64748b" stroke-width="2"/><text x="169" y="318" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">۴. سالن ارائه کوچک</text><text x="169" y="338" text-anchor="middle" fill="#475569" font-size="11">صندلی‌های پلکانی • ۶۵ مترمربع</text></g>
+              <g class="svg-zone" data-zone="4"><rect x="326" y="281" width="288" height="123" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><text x="470" y="318" text-anchor="middle" fill="#064e3b" font-size="14" font-weight="800">۵. باغ هوشمند</text><text x="470" y="338" text-anchor="middle" fill="#047857" font-size="11">سنسور و آبیاری خودکار</text><rect x="425" y="362" width="90" height="24" rx="8" fill="#059669"/><text x="470" y="378" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">۱۱۰ مترمربع</text></g>
+            </svg>
+          </div>
+          <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-500 bg-slate-50 p-3 rounded-2xl"><span>مجموع مساحت فضاهای تخصصی:</span><strong class="text-navy-950">۴۲۵ مترمربع</strong></div>
+        </div>
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div class="flex justify-between gap-3 border-b border-slate-100 pb-4"><div><span id="zoneNum" class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">فضای شماره ۱</span><h3 id="zoneTitle" class="text-lg sm:text-xl font-black mt-1">کلاس درس انعطاف‌پذیر و ماژولار</h3></div><div class="bg-slate-900 text-white px-3.5 py-2 rounded-2xl text-center"><div class="text-[10px] text-slate-300">متراژ پیشنهادی</div><div id="zoneArea" class="text-sm font-black text-cyan-300">۸۵ مترمربع</div></div></div>
+          <p id="zoneDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200 space-y-2"><h4 class="text-xs font-black">تجهیزات و مشخصات فنی</h4><ul id="zoneTech" class="space-y-2 text-xs text-slate-700"></ul></div>
+            <div class="rounded-2xl bg-emerald-50 p-4 border border-emerald-200 space-y-2"><h4 class="text-xs font-black text-emerald-950">استانداردهای ایمنی</h4><ul id="zoneSafety" class="space-y-2 text-xs text-emerald-900"></ul></div>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-l from-navy-950 to-slate-800 text-white p-4"><div class="text-[11px] text-cyan-300 font-bold">کاربرد کلیدی در برنامه درسی:</div><div id="zonePedagogy" class="text-xs sm:text-sm mt-1"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="space-y-6">
+      <div><span class="text-xs font-extrabold text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">بخش سوم • شبیه‌ساز زنده IoT</span><h2 class="text-2xl sm:text-3xl font-black mt-2">شبیه‌ساز سناریوهای آموزشی و پایش محیط</h2></div>
+      <div id="scenarioButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex justify-between gap-2"><h3 class="text-sm sm:text-base font-extrabold">بوم گرافیکی زنده چیدمان کلاس</h3><button id="togglePartition" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold no-print">تغییر پارتیشن</button></div>
+          <canvas id="classroomCanvas" class="w-full h-[300px] sm:h-[340px] rounded-2xl border-2 border-slate-200"></canvas>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-slate-50 p-3 border"><div class="text-[11px] text-slate-500">پارتیشن آکوستیک</div><div id="partitionStatus" class="text-xs font-black text-indigo-700 mt-1">بسته</div></div>
+            <div class="rounded-2xl bg-slate-50 p-3 border"><div class="text-[11px] text-slate-500">دمای رنگ نور</div><div id="kelvinStatus" class="text-xs font-black text-amber-600 mt-1">۴۵۰۰K</div></div>
+            <div class="rounded-2xl bg-slate-50 p-3 border"><div class="text-[11px] text-slate-500">تراز صوتی</div><div id="dbStatus" class="text-xs font-black text-teal-700 mt-1">۴۴ dB</div></div>
+            <div class="rounded-2xl bg-slate-50 p-3 border"><div class="text-[11px] text-slate-500">آرایش میزها</div><div id="layoutStatus" class="text-xs font-black mt-1">نیم‌دایره</div></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-5">
+          <div><h3 class="text-sm sm:text-base font-extrabold">تله‌متری زنده سنسورها</h3><p id="scenarioNote" class="text-xs text-slate-600 mt-1 leading-relaxed"></p></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-indigo-50 p-3.5 border border-indigo-100"><div class="text-[11px] text-indigo-800">کیفیت هوای کلاس</div><div id="co2Val" class="text-xl font-black mt-1">۵۱۰ ppm</div></div>
+            <div class="rounded-2xl bg-cyan-50 p-3.5 border border-cyan-100"><div class="text-[11px] text-cyan-800">دما و رطوبت</div><div id="tempVal" class="text-xl font-black mt-1">۲۲.۴°C</div></div>
+            <div class="rounded-2xl bg-emerald-50 p-3.5 border border-emerald-100"><div class="text-[11px] text-emerald-800">رطوبت خاک باغ</div><div id="soilVal" class="text-xl font-black mt-1">۶۲٪</div></div>
+            <div class="rounded-2xl bg-amber-50 p-3.5 border border-amber-100"><div class="text-[11px] text-amber-800">دمای باغ هوشمند</div><div id="gardenTempVal" class="text-xl font-black mt-1">۲۴.۱°C</div></div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 p-4 border space-y-2"><div class="flex justify-between text-xs font-bold"><span>نمودار شاخص‌های محیطی</span><span class="text-teal-700">لحظه‌ای</span></div><svg id="iotChart" viewBox="0 0 360 120" class="w-full h-28"></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="edtech" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4"><div><span class="text-xs font-extrabold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">بخش چهارم • ماتریس فناوری</span><h2 class="text-2xl sm:text-3xl font-black mt-2">انتخاب هوشمند تجهیزات و نرم‌افزارهای آموزشی</h2></div><div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border shadow-sm"><span class="text-xs text-slate-600">تجهیزات انتخابی:</span><span id="selectedCount" class="px-3 py-1 rounded-xl bg-teal-600 text-white text-xs font-black">۰ مورد</span></div></div>
+      <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between gap-4 no-print"><div id="categoryFilters" class="flex flex-wrap gap-1.5"></div><div class="flex items-center gap-2"><label for="gradeFilter" class="text-xs font-extrabold whitespace-nowrap">پایه تحصیلی:</label><select id="gradeFilter" class="px-3 py-2 rounded-xl border bg-slate-50 text-xs font-bold"><option value="all">همه پایه‌ها</option><option value="1">پایه اول</option><option value="2">پایه دوم</option><option value="3">پایه سوم</option><option value="4">پایه چهارم</option><option value="5">پایه پنجم</option><option value="6">پایه ششم</option></select></div></div>
+      <div id="edtechGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section id="estimator" class="space-y-6">
+      <div><span class="text-xs font-extrabold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">بخش پنجم • برآوردگر هوشمند</span><h2 class="text-2xl sm:text-3xl font-black mt-2">محاسبه‌گر مهندسی فضا، تجهیزات و سرمایه‌گذاری</h2></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="space-y-2"><div class="flex justify-between"><label class="text-sm font-extrabold">تعداد کل دانش‌آموزان</label><span id="studentsVal" class="px-3 py-1 rounded-xl bg-indigo-50 text-indigo-800 text-xs font-black">۱۵۰ نفر</span></div><input id="studentsSlider" class="range w-full" type="range" min="60" max="300" step="10" value="150"></div>
+          <div class="space-y-2"><div class="flex justify-between"><label class="text-sm font-extrabold">تعداد کلاس‌ها</label><span id="classesVal" class="px-3 py-1 rounded-xl bg-teal-50 text-teal-800 text-xs font-black">۶ کلاس</span></div><input id="classesSlider" class="range w-full" type="range" min="6" max="18" step="1" value="6"></div>
+          <div class="space-y-2.5"><label class="block text-sm font-extrabold">سطح تجهیز فناورانه و معماری</label><div id="tierButtons" class="grid grid-cols-3 gap-2"></div><p id="tierDesc" class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border leading-relaxed"></p></div>
+          <div class="pt-2 border-t space-y-2 no-print"><div class="text-xs font-extrabold text-slate-700">خروجی طرح نهایی:</div><div class="grid grid-cols-3 gap-2"><button onclick="window.print()" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold">چاپ گزارش</button><button id="downloadCsv" class="py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">دانلود CSV</button><button id="downloadJson" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">دانلود JSON</button></div></div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-3xl bg-gradient-to-bl from-navy-950 to-slate-800 text-white p-6"><div class="text-xs text-cyan-300 font-bold">برآورد کل هزینه راه‌اندازی</div><div id="totalBudget" class="text-2xl sm:text-3xl font-black mt-2">—</div><div id="perStudentBudget" class="text-xs text-slate-300 mt-1.5"></div></div>
+            <div class="rounded-3xl bg-white border p-6"><div class="text-xs text-teal-700 font-extrabold">متراژ کل فضای آموزشی</div><div id="totalArea" class="text-2xl sm:text-3xl font-black mt-2">—</div><div id="areaPerStudent" class="text-xs text-slate-500 mt-1.5"></div></div>
+          </div>
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4"><h3 class="text-base font-black">تعداد تجهیزات محاسبه‌شده</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-indigo-50 p-3.5 border text-center"><div class="text-[11px] text-indigo-800">تبلت / لپ‌تاپ</div><div id="qtyTablets" class="text-xl font-black mt-1">—</div></div>
+            <div class="rounded-2xl bg-cyan-50 p-3.5 border text-center"><div class="text-[11px] text-cyan-800">نمایشگر هوشمند</div><div id="qtyDisplays" class="text-xl font-black mt-1">—</div></div>
+            <div class="rounded-2xl bg-amber-50 p-3.5 border text-center"><div class="text-[11px] text-amber-800">پرینتر سه‌بعدی</div><div id="qtyPrinters" class="text-xl font-black mt-1">—</div></div>
+            <div class="rounded-2xl bg-emerald-50 p-3.5 border text-center"><div class="text-[11px] text-emerald-800">کیت رباتیک</div><div id="qtyRobotics" class="text-xl font-black mt-1">—</div></div>
+          </div><div id="budgetBars" class="pt-3 border-t space-y-3"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-14"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500"><div>پلتفرم جامع طراحی، شبیه‌سازی و راه‌اندازی <strong class="text-navy-950">دبستان هوشمند</strong></div><div>تنظیمات و چک‌لیست در مرورگر ذخیره می‌شوند.</div></div></footer>
+
+  <script>
+    const fa = n => String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+    const fmt = n => n >= 1000 ? fa((n/1000).toFixed(2))+' میلیارد تومان' : fa(Math.round(n).toLocaleString('en-US'))+' میلیون تومان';
+    const storeKey = 'smart-school-v1';
+    const defaults = { checklist:['net-1','space-1'], zone:0, scenario:0, partition:null, category:'all', grade:'all', selected:['ifp','robotics','lms'], students:150, classes:6, tier:'advanced' };
+    let state;
+    try { state={...defaults,...JSON.parse(localStorage.getItem(storeKey)||'{}')}; } catch { state={...defaults}; }
+    const save=()=>localStorage.setItem(storeKey,JSON.stringify(state));
+    function showToast(t){document.getElementById('toastText').textContent=t;document.getElementById('toast').classList.remove('hidden');setTimeout(hideToast,2800)}
+    function hideToast(){document.getElementById('toast').classList.add('hidden')}
+
+    const stages=[
+      ['مرحله اول','زیرساخت شبکه و برق هوشمند',['net-1','کابل‌کشی فیبر نوری و Wi-Fi 6','net-2','نقاط اتصال برق و شبکه ایمن','net-3','سرور مرکزی، فایروال و UPS']],
+      ['مرحله دوم','طراحی فضای فیزیکی ماژولار',['space-1','نصب دیوارهای شیشه‌ای آکوستیک','space-2','تأمین مبلمان ارگونومیک','space-3','روشنایی LED و باغ هوشمند']],
+      ['مرحله سوم','تجهیز سخت‌افزار و کارگاه خلاقیت',['hw-1','نمایشگر و تبلت ۱:۱','hw-2','پرینتر سه‌بعدی و رباتیک','hw-3','سنسورهای IoT']],
+      ['مرحله چهارم','نرم‌افزار و توانمندسازی معلمان',['soft-1','سامانه LMS و تحلیل پیشرفت','soft-2','کارگاه روش تدریس فعال','soft-3','اجرای پایلوت و کالیبراسیون']]
+    ];
+    function renderRoadmap(){
+      let total=0,done=0;
+      stages.forEach(s=>{for(let i=1;i<s.length;i++)total++;});
+      total=12;
+      done=state.checklist.length;
+      const pct=Math.round(done/total*100);
+      document.getElementById('roadmapProgressText').textContent=`${fa(pct)}٪ (${fa(done)} از ${fa(total)})`;
+      document.getElementById('roadmapProgressBar').style.width=pct+'%';
+      const grid=document.getElementById('roadmapGrid');
+      grid.innerHTML='';
+      stages.forEach(s=>{
+        const card=document.createElement('div');card.className='rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3';
+        let tasks='';
+        for(let i=2;i<s.length;i+=2){
+          const id=s[i-1],text=s[i],checked=state.checklist.includes(id);
+          tasks+=`<label class="flex gap-2 p-2.5 rounded-xl bg-white border ${checked?'border-emerald-300':'border-slate-200'}"><input type="checkbox" data-id="${id}" ${checked?'checked':''} class="accent-teal-600 shrink-0"><span class="text-xs ${checked?'line-through text-slate-400':'text-slate-700 font-semibold'}">${text}</span></label>`;
+        }
+        card.innerHTML=`<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-100 text-teal-800">${s[0]}</span><h3 class="text-sm font-black">${s[1]}</h3><div class="space-y-2">${tasks}</div>`;
+        card.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const id=cb.dataset.id;if(cb.checked)state.checklist.push(id);else state.checklist=state.checklist.filter(x=>x!==id);save();renderRoadmap();});
+        grid.appendChild(card);
+      });
+    }
+    document.getElementById('resetChecklist').onclick=()=>{state.checklist=[];save();renderRoadmap();showToast('چک‌لیست بازنشانی شد.')};
+
+    const zones=[
+      {title:'کلاس درس انعطاف‌پذیر و ماژولار',area:'۸۵ مترمربع',desc:'کلاس‌ها با پارتیشن‌های شیشه‌ای آکوستیک و مبلمان چرخدار طراحی شده‌اند تا امکان تغییر سریع آرایش برای فعالیت فردی، گروهی و کارگاه فراهم شود.',tech:['پارتیشن آکوستیک ۴۲ دسی‌بل','مبلمان چرخدار ارگونومیک','دیوارهای نوشتنی تمام‌قد','نقاط برق و شبکه ایمن'],safety:['شیشه سکوریت ضدضربه','لبه‌های گرد میز و صندلی','حسگر خودکار CO₂','نورپردازی بدون فلیکر'],ped:'یادگیری مشارکتی و تدریس تلفیقی'},
+      {title:'کارگاه خلاقیت و ساخت',area:'۷۵ مترمربع',desc:'آزمایشگاه نوآوری برای تجربه مفاهیم علوم، ریاضی، مهندسی و هنر با نمونه‌سازی، رباتیک و ابزارهای سبک.',tech:['پرینتر سه‌بعدی محصور','برش لیزری ایمن','کیت‌های رباتیک','انبارش شفاف مواد'],safety:['قفل ایمنی دستگاه‌ها','تهویه موضعی مستقل','کلید قطع اضطراری','کف ضدلغزش'],ped:'یادگیری مبتنی بر پروژه و تفکر طراحی'},
+      {title:'راهروهای تعاملی و محیط پویا',area:'۹۰ مترمربع',desc:'فضای ارتباطی مدرسه به محیط یادگیری غیررسمی تبدیل شده؛ دیوارهای لمسی، گیاهان و نمایشگرهای داده‌های زنده حس کنجکاوی را تقویت می‌کنند.',tech:['دیوار دانش لمسی','نور LED تطبیقی','طراحی بیوفیلیک','نمایشگر داده‌های زنده'],safety:['پنل‌های هم‌سطح دیوار','کنترل صوت بازتابی','گیاهان غیرسمی','علائم خروج ایمن'],ped:'یادگیری خودراهبر و تقویت فرهنگ علمی'},
+      {title:'سالن ارائه کوچک',area:'۶۵ مترمربع',desc:'فضایی صمیمی با سکوی نشیمن پلکانی برای ارائه پروژه‌های دانش‌آموزی، قصه‌گویی و میهمانی‌های آموزشی.',tech:['سکوهای نشیمن نرم','نمایشگر عریض','میکروفون بی‌سیم','نورپردازی صحنه'],safety:['نوار نورانی لبه پله','ارتفاع استاندارد پله','پوشش ضدحریق','مسیر خروج عریض'],ped:'تقویت ارتباط، سخنرانی و اعتمادبه‌نفس'},
+      {title:'باغ هوشمند و آزمایشگاه محیط زیست',area:'۱۱۰ مترمربع',desc:'فضای سبز مجهز به سنسورهای اینترنت اشیاء برای ثبت دما، رطوبت خاک و تابش خورشید و آموزش علوم تجربی در طبیعت.',tech:['سنسورهای محیطی','آبیاری قطره‌ای هوشمند','باغچه‌های مرتفع','ایستگاه هواشناسی'],safety:['تغذیه ولتاژ پایین','سایه‌بان UV','کف ضدلغزش','خاک و کود ارگانیک'],ped:'سواد زیست‌محیطی و تحلیل داده واقعی'}
+    ];
+    function renderZone(){
+      const z=zones[state.zone];
+      document.getElementById('zoneNum').textContent=`فضای شماره ${fa(state.zone+1)}`;
+      document.getElementById('zoneTitle').textContent=z.title;document.getElementById('zoneArea').textContent=z.area;document.getElementById('zoneDesc').textContent=z.desc;document.getElementById('zonePedagogy').textContent=z.ped;
+      document.getElementById('zoneTech').innerHTML=z.tech.map(x=>`<li>• ${x}</li>`).join('');
+      document.getElementById('zoneSafety').innerHTML=z.safety.map(x=>`<li>✓ ${x}</li>`).join('');
+      document.getElementById('zoneTabs').innerHTML=zones.map((x,i)=>`<button data-zone="${i}" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold border ${i===state.zone?'bg-navy-950 text-white border-navy-950':'bg-white text-slate-700 border-slate-200'}">${fa(i+1)}. ${x.title.split(' ')[0]} ${i===0?'کلاس':i===1?'کارگاه':i===2?'راهرو':i===3?'سالن':'باغ'}</button>`).join('');
+      document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{state.zone=+b.dataset.zone;save();renderZone()});
+    }
+
+    const scenarios=[
+      {name:'تدریس تعاملی',layout:'نیم‌دایره تعاملی',closed:true,kelvin:4500,db:44,co2:510,temp:'۲۲.۴°C',soil:62,garden:'۲۴.۱°C',bg:'#f0f9ff',note:'نور سفید طبیعی و پارتیشن بسته برای تمرکز کلامی و چیدمان تعاملی.'},
+      {name:'کار گروهی',layout:'خوشه‌های ۴ نفره',closed:false,kelvin:4200,db:56,co2:565,temp:'۲۲.۸°C',soil:58,garden:'۲۴.۵°C',bg:'#f0fdfa',note:'پارتیشن باز و میزهای چرخدار برای کار گروهی و طوفان فکری.'},
+      {name:'تمرکز عمیق',layout:'ایستگاه‌های مجزا',closed:true,kelvin:5600,db:32,co2:465,temp:'۲۱.۵°C',soil:64,garden:'۲۳.۶°C',bg:'#eef2ff',note:'نور سرد متمرکز و عایق صوتی برای آزمون و تمرکز عمیق.'},
+      {name:'کارگاه ساخت',layout:'میزهای کارگاهی',closed:false,kelvin:4800,db:61,co2:590,temp:'۲۲.۱°C',soil:44,garden:'۲۵.۲°C',bg:'#fffbeb',note:'روشنایی حداکثری و تهویه بالا برای کار با رباتیک و ابزار ساخت.'},
+      {name:'قصه‌گویی',layout:'حلقه صمیمی',closed:true,kelvin:2900,db:36,co2:480,temp:'۲۳.۰°C',soil:66,garden:'۲۲.۸°C',bg:'#fef3c7',note:'نور گرم ملایم و آرایش حلقه‌ای برای آرامش و قصه‌گویی.'}
+    ];
+    function drawCanvas(s){
+      const c=document.getElementById('classroomCanvas'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;
+      const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const w=r.width,h=r.height;
+      ctx.fillStyle=s.bg;ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;for(let x=24;x<w;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+      ctx.fillStyle='#0f172a';ctx.fillRect(w*.29,14,w*.42,24);ctx.fillStyle='#38bdf8';ctx.font='bold 11px Vazirmatn';ctx.textAlign='center';ctx.fillText('نمایشگر لمسی هوشمند کلاس',w/2,30);
+      const partitionClosed=state.partition===null?s.closed:state.partition;
+      ctx.fillStyle=partitionClosed?'#4f46e5':'#0d9488';ctx.fillRect(w*.86,20,4,h-40);ctx.fillStyle=partitionClosed?'#4f46e5':'#0d9488';ctx.beginPath();ctx.roundRect(w*.86-38,h/2-14,76,28,8);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(partitionClosed?'پارتیشن بسته':'پارتیشن باز',w*.86,h/2+4);
+      ctx.fillStyle='#38bdf8';
+      if(state.scenario===1){[[.34,.42],[.66,.42],[.34,.68],[.66,.68]].forEach(p=>{ctx.beginPath();ctx.roundRect(w*p[0]-32,h*p[1]-22,64,44,12);ctx.fill()})}
+      else if(state.scenario===2){for(let r0=0;r0<3;r0++)for(let c0=0;c0<4;c0++){ctx.beginPath();ctx.roundRect(w*.2+c0*w*.17,h*.25+r0*h*.22,32,20,7);ctx.fill()}}
+      else{const count=state.scenario===4?10:8;for(let i=0;i<count;i++){const a=Math.PI*.15+i/(count-1)*Math.PI*.7,x=w*.47+Math.cos(a)*w*.28,y=h*.58-Math.sin(a)*h*.28;ctx.beginPath();ctx.roundRect(x-17,y-11,34,22,7);ctx.fill()}}
+    }
+    function chart(values){
+      const labels=['روشنایی','صدا','CO₂','رطوبت خاک'],colors=['#f59e0b','#0d9488','#4f46e5','#10b981'];
+      document.getElementById('iotChart').innerHTML=values.map((v,i)=>{const x=28+i*84,h=v*.74,y=90-h;return `<rect x="${x}" y="16" width="44" height="74" rx="8" fill="#e2e8f0"/><rect x="${x}" y="${y}" width="44" height="${h}" rx="8" fill="${colors[i]}"/><text x="${x+22}" y="${y-4}" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">${fa(v)}٪</text><text x="${x+22}" y="108" text-anchor="middle" fill="#475569" font-size="9">${labels[i]}</text>`}).join('');
+    }
+    function renderScenario(){
+      const s=scenarios[state.scenario];
+      document.getElementById('scenarioButtons').innerHTML=scenarios.map((x,i)=>`<button data-scenario="${i}" class="py-3 px-3 rounded-2xl border-2 text-xs font-extrabold ${i===state.scenario?'border-teal-600 bg-teal-600 text-white':'border-slate-200 bg-white text-slate-700'}">${x.name}</button>`).join('');
+      document.querySelectorAll('[data-scenario]').forEach(b=>b.onclick=()=>{state.scenario=+b.dataset.scenario;state.partition=null;save();renderScenario()});
+      const closed=state.partition===null?s.closed:state.partition;
+      document.getElementById('partitionStatus').textContent=closed?'بسته':'باز';
+      document.getElementById('kelvinStatus').textContent=`${fa(s.kelvin)}K`;
+      document.getElementById('dbStatus').textContent=`${fa(s.db)} dB`;
+      document.getElementById('layoutStatus').textContent=s.layout;
+      document.getElementById('scenarioNote').textContent=s.note;
+      document.getElementById('co2Val').textContent=`${fa(s.co2)} ppm`;
+      document.getElementById('tempVal').textContent=s.temp;
+      document.getElementById('soilVal').textContent=`${fa(s.soil)}٪`;
+      document.getElementById('gardenTempVal').textContent=s.garden;
+      drawCanvas(s);chart([85,Math.round(s.db/61*100),Math.round(s.co2/590*100),s.soil]);
+    }
+    document.getElementById('togglePartition').onclick=()=>{const s=scenarios[state.scenario],cur=state.partition===null?s.closed:state.partition;state.partition=!cur;save();renderScenario()};
+    window.addEventListener('resize',()=>renderScenario());
+
+    const tech=[
+      {id:'ifp',cat:'کلاسی',grade:[1,2,3,4,5,6],title:'نمایشگر لمسی هوشمند ۷۵ اینچ',spec:'رزولوشن 4K و ۲۰ نقطه لمس هم‌زمان'},
+      {id:'tablets',cat:'کلاسی',grade:[1,2,3,4,5,6],title:'تبلت دانش‌آموزی مقاوم',spec:'قاب ضربه‌گیر، قلم لمسی و باتری ۱۰ ساعته'},
+      {id:'coding',cat:'رباتیک',grade:[1,2,3],title:'کیت کدنویسی بدون نمایشگر',spec:'کارت‌های فیزیکی فرمان، حلقه و شرط'},
+      {id:'robotics',cat:'رباتیک',grade:[3,4,5,6],title:'کیت رباتیک ماژولار',spec:'سنسور فاصله، رنگ، صدا و موتور سروو'},
+      {id:'vrar',cat:'VR/AR',grade:[2,3,4,5,6],title:'کیت واقعیت افزوده و مجازی',spec:'هدست سبک و کارت‌های سه‌بعدی آموزشی'},
+      {id:'lms',cat:'LMS',grade:[1,2,3,4,5,6],title:'سامانه مدیریت یادگیری LMS',spec:'پورتال معلم، دانش‌آموز و والدین'}
+    ];
+    function renderTech(){
+      document.getElementById('selectedCount').textContent=`${fa(state.selected.length)} مورد`;
+      const cats=['all','کلاسی','رباتیک','VR/AR','LMS'];
+      document.getElementById('categoryFilters').innerHTML=cats.map(c=>`<button data-cat="${c}" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${state.category===c?'bg-navy-950 text-white border-navy-950':'bg-slate-50 text-slate-700 border-slate-200'}">${c==='all'?'همه':c}</button>`).join('');
+      document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{state.category=b.dataset.cat;save();renderTech()});
+      document.getElementById('gradeFilter').value=state.grade;
+      const filtered=tech.filter(x=>(state.category==='all'||x.cat===state.category)&&(state.grade==='all'||x.grade.includes(+state.grade)));
+      document.getElementById('edtechGrid').innerHTML=filtered.map(x=>{const sel=state.selected.includes(x.id);return `<div class="bg-white rounded-3xl p-5 border-2 ${sel?'border-teal-500':'border-slate-200'} space-y-4"><div class="flex justify-between"><span class="px-2.5 py-1 rounded-full text-[11px] bg-slate-100 font-extrabold">${x.cat}</span><span class="px-2.5 py-1 rounded-full text-[11px] bg-amber-50 text-amber-800 font-extrabold">${x.grade[0]===x.grade.at(-1)?'پایه '+fa(x.grade[0]):'پایه '+fa(x.grade[0])+' تا '+fa(x.grade.at(-1))}</span></div><h3 class="text-base font-black">${x.title}</h3><p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-2xl">${x.spec}</p><button data-tech="${x.id}" class="w-full py-2 rounded-xl text-xs font-extrabold ${sel?'bg-emerald-600 text-white':'bg-navy-950 text-white'}">${sel?'✓ در لیست مدرسه':'+ افزودن به لیست'}</button></div>`}).join('');
+      document.querySelectorAll('[data-tech]').forEach(b=>b.onclick=()=>{const id=b.dataset.tech;state.selected=state.selected.includes(id)?state.selected.filter(x=>x!==id):[...state.selected,id];save();renderTech();showToast('لیست تجهیزات به‌روزرسانی شد.')});
+    }
+    document.getElementById('gradeFilter').onchange=e=>{state.grade=e.target.value;save();renderTech()};
+
+    const tiers={
+      standard:{name:'استاندارد',desc:'تجهیز کامل و کارگاه خلاقیت استاندارد.',mult:1,tablet:.5},
+      advanced:{name:'پیشرفته',desc:'تجهیز ۱:۱، پارتیشن آکوستیک، سنسورهای IoT و باغ هوشمند.',mult:1.38,tablet:1},
+      premium:{name:'ممتاز',desc:'استاندارد بین‌المللی شامل VR/AR، لیزر، LMS و طراحی بیوفیلیک.',mult:1.78,tablet:1}
+    };
+    function calc(){
+      const students=+state.students,classes=+state.classes,t=tiers[state.tier];
+      const area=classes*80+340+Math.round(students*1.1);
+      const tablets=Math.ceil(students*t.tablet),displays=classes+2,printers=state.tier==='standard'?2:state.tier==='advanced'?3:5,robotics=Math.max(6,Math.ceil(students/8));
+      const arch=(classes*420+1850)*t.mult,network=(classes*160+950)*t.mult,hardware=(tablets*18+displays*95+printers*85+robotics*14)*(state.tier==='premium'?1.15:1),software=(students*3.2+450)*t.mult,total=arch+network+hardware+software;
+      return {students,classes,area,tablets,displays,printers,robotics,total,per:total/students,parts:[['معماری و باغ هوشمند',arch,'bg-indigo-600'],['تجهیزات کلاسی و رباتیک',hardware,'bg-teal-600'],['شبکه، برق و IoT',network,'bg-cyan-600'],['LMS، محتوا و آموزش',software,'bg-amber-500']]};
+    }
+    function renderEstimator(){
+      const c=calc();
+      document.getElementById('studentsSlider').value=state.students;document.getElementById('classesSlider').value=state.classes;
+      document.getElementById('studentsVal').textContent=`${fa(state.students)} نفر`;document.getElementById('classesVal').textContent=`${fa(state.classes)} کلاس`;
+      document.getElementById('tierButtons').innerHTML=Object.keys(tiers).map(k=>`<button data-tier="${k}" class="py-2.5 rounded-2xl border-2 text-xs font-extrabold ${k===state.tier?'border-teal-600 bg-teal-600 text-white':'border-slate-200 bg-white'}">${tiers[k].name}</button>`).join('');
+      document.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{state.tier=b.dataset.tier;save();renderEstimator()});
+      document.getElementById('tierDesc').textContent=tiers[state.tier].desc;
+      document.getElementById('totalBudget').textContent=fmt(c.total);document.getElementById('perStudentBudget').textContent=`سرانه هر دانش‌آموز: ${fmt(c.per)}`;
+      document.getElementById('totalArea').textContent=`${fa(c.area.toLocaleString('en-US'))} مترمربع`;document.getElementById('areaPerStudent').textContent=`سرانه فضا: ${fa((c.area/c.students).toFixed(1))} مترمربع`;
+      document.getElementById('qtyTablets').textContent=fa(c.tablets);document.getElementById('qtyDisplays').textContent=fa(c.displays);document.getElementById('qtyPrinters').textContent=fa(c.printers);document.getElementById('qtyRobotics').textContent=fa(c.robotics);
+      document.getElementById('budgetBars').innerHTML=c.parts.map(p=>{const pct=Math.round(p[1]/c.total*100);return `<div class="space-y-1"><div class="flex justify-between text-xs font-bold"><span>${p[0]}</span><span>${fmt(p[1])} (${fa(pct)}٪)</span></div><div class="h-2.5 rounded-full bg-slate-100"><div class="h-full ${p[2]} rounded-full" style="width:${pct}%"></div></div></div>`}).join('');
+    }
+    document.getElementById('studentsSlider').oninput=e=>{state.students=+e.target.value;save();renderEstimator()};
+    document.getElementById('classesSlider').oninput=e=>{state.classes=+e.target.value;save();renderEstimator()};
+    function download(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+    document.getElementById('downloadCsv').onclick=()=>{const c=calc(),rows=[['شاخص','مقدار'],['دانش‌آموز',c.students],['کلاس',c.classes],['مساحت',c.area+' مترمربع'],['بودجه',Math.round(c.total)+' میلیون تومان']];download('smart-elementary-school.csv','\uFEFF'+rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n'),'text/csv;charset=utf-8');showToast('فایل CSV دانلود شد.')};
+    document.getElementById('downloadJson').onclick=()=>{const c=calc();download('smart-elementary-school.json',JSON.stringify({project:'دبستان هوستمند',capacity:c,checklist:state.checklist,selected:state.selected},null,2),'application/json');showToast('فایل JSON دانلود شد.')};
+
+    renderRoadmap();renderZone();renderScenario();renderTech();renderEstimator();
+  </script>
+</body>
+</html>
